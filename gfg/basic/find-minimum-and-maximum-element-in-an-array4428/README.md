@@ -25,7 +25,7 @@ Explanation: minimum and maximum element of array are 3 and 15.
 **Language:** Java  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-11T07:05:54.203Z  
+**Submitted:** 2026-12-11T07:15:09.550Z  
 
 ```java
 class Solution {
