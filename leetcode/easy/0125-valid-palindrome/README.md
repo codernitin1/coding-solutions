@@ -50,9 +50,9 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 15 ms (beats 24.02%)  
-**Memory:** 51.9 MB (beats 5.48%)  
-**Submitted:** 2026-12-12T04:41:27.949Z  
+**Runtime:** 19 ms (beats 10.08%)  
+**Memory:** 52.2 MB (beats 5.48%)  
+**Submitted:** 2026-12-12T04:50:04.449Z  
 
 ```java
 class Solution {
@@ -65,7 +65,7 @@ class Solution {
         s = s.replaceAll("[^a-zA-Z0-9]", "").toLowerCase();
      return  f(0, s); 
     }
-}
+} 
 ```
 
 ---
