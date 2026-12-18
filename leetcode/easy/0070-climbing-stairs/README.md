@@ -45,24 +45,24 @@ Explanation: There are three ways to climb to the top.
 
 **Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 41.3 MB (beats 90.79%)  
-**Submitted:** 2026-12-18T04:39:00.207Z  
+**Memory:** 41.6 MB (beats 51.80%)  
+**Submitted:** 2026-12-18T04:39:51.178Z  
 
 ```java
 class Solution {
     public int climbStairs(int n) {
         if (n <= 2) return n;
 
-        int prev2 = 1;
-        int prev1 = 2;
+        int pre2 = 1;
+        int pre1 = 2;
 
         for (int i = 3; i <= n; i++) {
-            int curr = prev1 + prev2;
-            prev2 = prev1;
-            prev1 = curr;
+            int curr = pre1 + pre2;
+            pre2 = pre1;
+            pre1 = curr;
         }
 
-        return prev1;
+        return pre1;
     }
 }
 ```
