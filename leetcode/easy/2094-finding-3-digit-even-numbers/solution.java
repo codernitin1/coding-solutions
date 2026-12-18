@@ -3,27 +3,33 @@ import java.util.*;
 class Solution {
     public int[] findEvenNumbers(int[] digits) {
         Set<Integer> st = new HashSet<>();
-        int n = digits.length;
+        boolean[] vis = new boolean[digits.length];
 
-        for (int i = 0; i < n; i++) {
-            if (digits[i] == 0) continue;
-            for (int j = 0; j < n; j++) {
-                if (j == i) continue;
-                for (int k = 0; k < n; k++) {
-                    if (k == i || k == j) continue;
-                    if (digits[k] % 2 != 0) continue;
+        solve(0, 0, digits, vis, st);
 
-                    st.add(digits[i] * 100 + digits[j] * 10 + digits[k]);
-                }
+        int[] ans = new int[st.size()];
+        int k = 0;
+        for (int it : st) {
+            ans[k++] = it;
+        }
+        Arrays.sort(ans);
+        return ans;
+    }
+
+    private void solve(int count, int n, int[] digits, boolean[] vis, Set<Integer> st) {
+        if (count == 3) {
+            if (n>=100 && n % 2 == 0) {
+                st.add(n);
+            }
+            return;
+        }
+
+        for (int i = 0; i < digits.length; i++) {
+            if(vis[i]==false){
+                vis[i]=true;
+                solve (count+1,n*10+digits[i],digits,vis,st);
+                vis[i]=false;
             }
         }
-
-        int[] res = new int[st.size()];
-        int idx = 0;
-        for (int num : st) {
-            res[idx++] = num;
-        }
-        Arrays.sort(res);
-        return res;
     }
 }
