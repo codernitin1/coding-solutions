@@ -49,19 +49,24 @@ It is impossible to make s using a prefix of arr.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 30.56%)  
-**Memory:** 43.7 MB (beats 18.34%)  
-**Submitted:** 2026-12-19T05:41:23.737Z  
+**Runtime:** 1 ms (beats 99.27%)  
+**Memory:** 43.3 MB (beats 59.41%)  
+**Submitted:** 2026-12-19T05:42:04.500Z  
 
 ```java
+
 class Solution {
     public boolean isPrefixString(String s, String[] words) {
-        String full = "";
-
-        for (String word : words) {
-            full = full + word;
-            if (full.equals(s)) {
-                return true;
+        StringBuilder sb = new StringBuilder();
+        for(int i=0;i<words.length;i++){
+            sb.append(words[i]);
+            if(sb.length() == s.length()){
+                if(sb.toString().equals(s)){
+                    return true;
+                }
+            }
+            if(sb.length()>s.length()){
+                return false;
             }
         }
         return false;
