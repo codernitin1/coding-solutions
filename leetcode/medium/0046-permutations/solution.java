@@ -1,12 +1,13 @@
 class Solution {
     public List<List<Integer>> permute(int[] nums) {
+
         List<List<Integer>> list = new ArrayList<>();
         Set<Integer> set = new HashSet<>();
         List<Integer> temp = new ArrayList<>();
         solve(nums,set,temp,list);
         return list;
     }
-    
+
     private void solve(int[] arr,Set<Integer> set,List<Integer> temp,List<List<Integer>> list){
         if(temp.size() == arr.length){
             list.add(new ArrayList(temp));
@@ -21,6 +22,8 @@ class Solution {
                 temp.remove(temp.size()-1);
             }
         }
+
+    
     }
 
 }
