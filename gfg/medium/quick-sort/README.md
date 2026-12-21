@@ -25,13 +25,13 @@ Explanation: All elements are identical, so the array remains unchanged.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3.24 s  
+**Runtime:** 3.14 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-21T02:50:51.007Z  
+**Submitted:** 2026-12-21T02:53:36.173Z  
 
 ```java
 class Solution {
-    // Function to sort an array using quick sort algorithm.
+    
     static void quickSort(int arr[], int low, int high) {
         if (low < high) {
             int p = partition(arr, low, high);
@@ -42,11 +42,10 @@ class Solution {
 
     static int partition(int arr[], int low, int high) {
         int pivot = arr[high];
-        int i = low; // Sirf ek pointer yaad rakhein
+        int i = low; 
 
         for (int j = low; j < high; j++) {
             if (arr[j] < pivot) {
-                // Swap arr[i] and arr[j]
                 int temp = arr[i];
                 arr[i] = arr[j];
                 arr[j] = temp;
@@ -54,7 +53,6 @@ class Solution {
             }
         }
 
-        // Pivot ko sahi jagah par rakhein
         int temp = arr[i];
         arr[i] = arr[high];
         arr[high] = temp;
