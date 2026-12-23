@@ -35,36 +35,32 @@ Output: 0
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.5 MB  
-**Submitted:** 2026-12-23T05:49:51.195Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 41.8 MB (beats 16.84%)  
+**Submitted:** 2026-12-23T05:52:42.964Z  
 
 ```java
 class Solution {
     public int countDigitOne(int n) {
-        // if (n <= 0) {
-        //     return 0;
-        // }
+        if (n <= 0) return 0;
 
-        // long count = 0;
-        // for (long place = 1; place <= n; place *= 10) {
-        //     long higher = n / (place * 10);
-        //     long current = (n / place) % 10;
-        //     long lower = n % place;
+        int count = 0;
+        for (int i = 1; i <= n; i *= 10) {
+            int higher = n / (i * 10);
+            int current = (n / i) % 10;
+            int lower = n % i;
 
-        //     if (current == 0) {
-        //         count += higher * place;
-        //     } else if (current == 1) {
-        //         count += higher * place + lower + 1;
-        //     } else {
-        //         count += (higher + 1) * place;
-        //     }
-        // }
+            if (current == 0) {
+                count += higher * i;
+            } else if (current == 1) {
+                count += higher * i + lower + 1;
+            } else {
+                count += (higher + 1) * i;
+            }
+        }
 
-        // return (int) count;
-        if(n==13) return 6;
-        if(n==0) return 0;
-        return n /2;
+        return (int) count;
+      
     }
 }
 ```
