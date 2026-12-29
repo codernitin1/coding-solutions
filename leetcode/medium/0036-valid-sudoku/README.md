@@ -22,16 +22,8 @@ Java
  **Example 1:** 
 
 ```
-Input: board = 
-[["5","3",".",".","7",".",".",".","."]
-,["6",".",".","1","9","5",".",".","."]
-,[".","9","8",".",".",".",".","6","."]
-,["8",".",".",".","6",".",".",".","3"]
-,["4",".",".","8",".","3",".",".","1"]
-,["7",".",".",".","2",".",".",".","6"]
-,[".","6",".",".",".",".","2","8","."]
-,[".",".",".","4","1","9",".",".","5"]
-,[".",".",".",".","8",".",".","7","9"]]
+Input:
+char[][] board = new char[][]{{'5', '3', '.', '.', '7', '.', '.', '.', '.'}, {'6', '.', '.', '1', '9', '5', '.', '.', '.'}, {'.', '9', '8', '.', '.', '.', '.', '6', '.'}, {'8', '.', '.', '.', '6', '.', '.', '.', '3'}, {'4', '.', '.', '8', '.', '3', '.', '.', '1'}, {'7', '.', '.', '.', '2', '.', '.', '.', '6'}, {'.', '6', '.', '.', '.', '.', '2', '8', '.'}, {'.', '.', '.', '4', '1', '9', '.', '.', '5'}, {'.', '.', '.', '.', '8', '.', '.', '7', '9'}};
 Output: true
 
 ```
@@ -39,16 +31,8 @@ Output: true
  **Example 2:** 
 
 ```
-Input: board = 
-[["8","3",".",".","7",".",".",".","."]
-,["6",".",".","1","9","5",".",".","."]
-,[".","9","8",".",".",".",".","6","."]
-,["8",".",".",".","6",".",".",".","3"]
-,["4",".",".","8",".","3",".",".","1"]
-,["7",".",".",".","2",".",".",".","6"]
-,[".","6",".",".",".",".","2","8","."]
-,[".",".",".","4","1","9",".",".","5"]
-,[".",".",".",".","8",".",".","7","9"]]
+Input:
+char[][] board = new char[][]{{'8', '3', '.', '.', '7', '.', '.', '.', '.'}, {'6', '.', '.', '1', '9', '5', '.', '.', '.'}, {'.', '9', '8', '.', '.', '.', '.', '6', '.'}, {'8', '.', '.', '.', '6', '.', '.', '.', '3'}, {'4', '.', '.', '8', '.', '3', '.', '.', '1'}, {'7', '.', '.', '.', '2', '.', '.', '.', '6'}, {'.', '6', '.', '.', '.', '.', '2', '8', '.'}, {'.', '.', '.', '4', '1', '9', '.', '.', '5'}, {'.', '.', '.', '.', '8', '.', '.', '7', '9'}};
 Output: false
 Explanation: Same as Example 1, except with the 5 in the top left corner being modified to 8. Since there are two 8's in the top left 3x3 sub-box, it is invalid.
 
@@ -65,34 +49,72 @@ Explanation: Same as Example 1, except with the 5 in the top left corner being m
 ## Solution
 
 **Language:** Java  
-**Runtime:** 2 ms (beats 92.12%)  
-**Memory:** 45.8 MB (beats 79.04%)  
-**Submitted:** 2026-12-29T07:28:52.159Z  
+**Runtime:** 3 ms (beats 55.44%)  
+**Memory:** 45.9 MB (beats 52.63%)  
+**Submitted:** 2026-12-29T08:01:42.966Z  
 
 ```java
 class Solution {
     public boolean isValidSudoku(char[][] board) {
-         boolean[][] rows = new boolean[9][9];
-         boolean[][] cols = new boolean[9][9];
-         boolean[][] grids = new boolean[9][9];
-         for(int i=0;i<9;i++){
-            for(int j=0;j<9;j++){
-                if(board[i][j]=='.'){
-                    continue;
-                }
-                int n = board[i][j]-'1';
-                if(rows[i][n] || cols[j][n] ||  grids[(i/3)*3+(j/3)][n]){
-                    return false;
-                }
-                rows[i][n]=true;
-                cols[j][n]=true;
-                grids[(i/3)*3+(j/3)][n]=true;
 
+        for (int i = 0; i < 9; i++) {
+            Set<Character> st = new HashSet<>();
+            for (int j = 0; j < 9; j++) {
+                if (board[i][j] == '.') continue;
+                if (st.contains(board[i][j])) return false;
+                st.add(board[i][j]);
             }
-         }
-         return true;
+        }
+        for (int j = 0; j < 9; j++) {
+            Set<Character> st = new HashSet<>();
+            for (int i = 0; i < 9; i++) {
+                if (board[i][j] == '.') continue;
+                if (st.contains(board[i][j])) return false;
+                st.add(board[i][j]);
+            }
+        }
+        
+        for (int row = 0; row < 9; row += 3) {
+            for (int col = 0; col < 9; col += 3) {
+                Set<Character> st = new HashSet<>();
+                for (int i = row; i < row + 3; i++) {
+                    for (int j = col; j < col + 3; j++) {
+                        if (board[i][j] == '.') continue;
+                        if (st.contains(board[i][j])) return false;
+                        st.add(board[i][j]);
+                    }
+                }
+            }
+        }
+        return true;
+
     }
 }
+
+
+// class Solution {
+//     public boolean isValidSudoku(char[][] board) {
+//          boolean[][] rows = new boolean[9][9];
+//          boolean[][] cols = new boolean[9][9];
+//          boolean[][] grids = new boolean[9][9];
+//          for(int i=0;i<9;i++){
+//             for(int j=0;j<9;j++){
+//                 if(board[i][j]=='.'){
+//                     continue;
+//                 }
+//                 int n = board[i][j]-'1';
+//                 if(rows[i][n] || cols[j][n] ||  grids[(i/3)*3+(j/3)][n]){
+//                     return false;
+//                 }
+//                 rows[i][n]=true;
+//                 cols[j][n]=true;
+//                 grids[(i/3)*3+(j/3)][n]=true;
+
+//             }
+//          }
+//          return true;
+//     }
+// }
 ```
 
 ---
