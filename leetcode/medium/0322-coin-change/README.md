@@ -50,9 +50,9 @@ Output: 0
 ## Solution
 
 **Language:** Java  
-**Runtime:** 37 ms (beats 12.29%)  
-**Memory:** 47.5 MB (beats 11.14%)  
-**Submitted:** 2026-12-30T07:19:47.987Z  
+**Runtime:** 43 ms (beats 6.90%)  
+**Memory:** 47.3 MB (beats 14.93%)  
+**Submitted:** 2026-12-30T07:21:35.098Z  
 
 ```java
 import java.util.Arrays;
@@ -74,8 +74,8 @@ class Solution {
     public int coinChange(int[] coins, int amount) {
         int n = coins.length;
         int[][] dp = new int[n][amount + 1];
-        for (int[] row : dp) {
-            Arrays.fill(row, -1);
+        for (int i=0;i<n;i++) {
+            Arrays.fill(dp[i], -1);
         }
 
         int ans = solve(0, amount, coins, n, dp);
