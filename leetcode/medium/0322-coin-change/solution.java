@@ -17,8 +17,8 @@ class Solution {
     public int coinChange(int[] coins, int amount) {
         int n = coins.length;
         int[][] dp = new int[n][amount + 1];
-        for (int[] row : dp) {
-            Arrays.fill(row, -1);
+        for (int i=0;i<n;i++) {
+            Arrays.fill(dp[i], -1);
         }
 
         int ans = solve(0, amount, coins, n, dp);
